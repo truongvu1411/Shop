@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+
+<h3 class="fw-bold mb-4">Your Cart</h3>
+
+{% if cart_items %}
+
+<table class="table align-middle shadow-sm">
+    <thead class="table-light">
+        <tr>
+            <th width="200">Product</th>
+            <th width="120">Price</th>
+            <th width="120">Quantity</th>
+            <th width="120">Subtotal</th>
+            <th width="80"></th>
+        </tr>
+    </thead>
+
+    <tbody>
+
+        {% for item in cart_items %}
+        <tr>
+
+            <!-- PRODUCT NAME -->
+            <td>
+                <strong>{{ item.product.name }}</strong>
+            </td>
+
+            <!-- PRICE -->
+            <td>${{ item.product.price }}</td>
+
+            <!-- QUANTITY UPDATE FORM -->
+            <td>
+                <form action="{% url 'store:cart_update' item.product.id %}" method="POST" class="d-flex">
+                    {% csrf_token %}
+                    <input type="number" name="quantity" min="1"
+                           value="{{ item.quantity }}" class="form-control" style="width:70px;">
+                    <button class="btn btn-sm btn-outline-dark ms-2">Update</button>
+                </form>
+            </td>
+
+            <!-- SUBTOTAL -->
+            <td>${{ item.subtotal }}</td>
+
+            <!-- REMOVE -->
+            <td>
+                <a href="{% url 'store:cart_remove' item.product.id %}"
+                   class="btn btn-sm btn-outline-danger">✕</a>
+            </td>
+
+        </tr>
+        {% endfor %}
+
+    </tbody>
+</table>
+
+<!-- TOTAL + CHECKOUT -->
+<div class="d-flex justify-content-between align-items-center mt-4">
+
+    <h4>Total: <strong>${{ total }}</strong></h4>
+
+    <a href="{% url 'store:checkout' %}" class="btn btn-dark rounded-pill px-4 py-2">
+        Proceed to Checkout →
+    </a>
+
+</div>
+
+{% else %}
+
+<div class="text-center py-5">
+    <h4>Your cart is empty.</h4>
+    <a href="{% url 'store:product_list' %}" class="btn btn-dark mt-3 rounded-pill px-4 py-2">
+        Go Shopping
+    </a>
+</div>
+
+{% endif %}
+
+{% endblock %}

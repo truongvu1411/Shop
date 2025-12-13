@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+
+<div class="row">
+
+    <!-- ================= SIDEBAR ================= -->
+    <div class="col-md-3">
+        <h5 class="fw-bold mb-3">Categories</h5>
+
+        <ul class="list-group shadow-sm">
+
+            <!-- Tất cả sản phẩm -->
+            <a href="{% url 'store:product_list' %}" class="list-group-item list-group-item-action 
+                {% if not active_category %}active{% endif %}">
+                All Products
+            </a>
+
+            <!-- Category loop -->
+            {% for c in categories %}
+            <a href="?category={{ c.slug }}" class="list-group-item list-group-item-action
+                {% if active_category == c.slug %}active{% endif %}">
+                {{ c.name }}
+            </a>
+            {% endfor %}
+
+        </ul>
+    </div>
+
+
+    <!-- ================= PRODUCT GRID ================= -->
+    <div class="col-md-9">
+
+        <!-- Banner text giống Etsy -->
+        <div class="mb-4">
+            <h2 class="fw-bold">Unique Products for Travelers</h2>
+            <p class="text-muted">Browse top-rated local items, perfect for foreign guests.</p>
+        </div>
+
+        <div class="row">
+
+            {% if products %}
+                {% for p in products %}
+                <div class="col-md-4 mb-4">
+                    <div class="card border-0 shadow-sm h-100 product-card">
+
+                        <!-- Product Image -->
+                        <a href="{{ p.get_absolute_url }}">
+                            {% if p.image %}
+                                <img src="{{ p.image.url }}" class="card-img-top p-3" 
+                                     style="height:250px; object-fit:contain;" alt="{{ p.name }}">
+                            {% else %}
+                                <img src="https://via.placeholder.com/300x250?text=No+Image" 
+                                     class="card-img-top p-3" style="height:250px; object-fit:contain;">
+                            {% endif %}
+                        </a>
+
+                        <div class="card-body">
+                            <h6 class="fw-semibold">{{ p.name }}</h6>
+                            <p class="text-dark fw-bold">${{ p.price }}</p>
+
+                            <a href="{{ p.get_absolute_url }}" 
+                               class="btn btn-outline-dark w-100 rounded-pill">
+                                View Details
+                            </a>
+                        </div>
+
+                    </div>
+                </div>
+                {% endfor %}
+
+            {% else %}
+                <p>No products found in this category.</p>
+            {% endif %}
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

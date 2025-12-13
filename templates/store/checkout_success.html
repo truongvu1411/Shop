@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+
+<div class="text-center py-5">
+
+    <h2 class="fw-bold mb-3">Thank you for your order! 🎉</h2>
+
+    <p class="text-muted mb-4">
+        Your order has been successfully placed.<br>
+        Below are your order details.
+    </p>
+
+    <div class="card shadow-sm mx-auto" style="max-width: 420px;">
+        <div class="card-body">
+
+            <h5 class="fw-bold mb-3">Order Information</h5>
+
+            <p><strong>Order ID:</strong> #{{ order.id }}</p>
+            <p><strong>Name:</strong> {{ order.full_name }}</p>
+            <p><strong>Phone:</strong> {{ order.phone }}</p>
+            <p><strong>Address:</strong> {{ order.address }}</p>
+            <p><strong>Total:</strong> ${{ order.total }}</p>
+
+            <hr>
+
+            <p class="text-muted">We will process your order shortly.</p>
+
+            <a href="{% url 'store:product_list' %}" class="btn btn-dark rounded-pill px-4">
+                Back to Shop
+            </a>
+
+        </div>
+    </div>
+
+</div>
+
+{% endblock %}

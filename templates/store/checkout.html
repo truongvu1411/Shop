@@ -1,0 +1,97 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+
+<h3 class="fw-bold mb-4">Checkout</h3>
+
+<div class="row">
+    <div class="col-md-6">
+
+        <form method="POST" class="shadow-sm p-4 rounded bg-white">
+            {% csrf_token %}
+
+            <!-- Hidden fields -->
+            <input type="hidden" name="shipping_method" id="shipping_method_input" value="store">
+            <input type="hidden" name="payment_method" id="payment_method_input" value="cod">
+
+            <div class="mb-3">
+                <label class="form-label fw-semibold">Full Name</label>
+                {{ form.full_name }}
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label fw-semibold">Phone Number</label>
+                {{ form.phone }}
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label fw-semibold">Email (optional)</label>
+                {{ form.email }}
+            </div>
+
+            <!-- SHIPPING -->
+            <div class="mb-3">
+                <label class="form-label fw-semibold">Shipping Method</label>
+                <select id="shipping_select" class="form-select">
+                    <option value="store">Nhận tại shop</option>
+                    <option value="hanoi_ship">Ship trong Hà Nội (+25.000₫)</option>
+                </select>
+            </div>
+
+            <!-- ADDRESS -->
+            <div class="mb-3" id="address_wrapper">
+                <label class="form-label fw-semibold">Delivery Address</label>
+                {{ form.address }}
+            </div>
+
+            <!-- PAYMENT -->
+            <div class="mb-3">
+                <label class="form-label fw-semibold">Payment Method</label>
+                <select id="payment_select" class="form-select">
+                    <option value="cod">Thanh toán khi nhận hàng (COD)</option>
+                    <option value="bank">Chuyển khoản ngân hàng</option>
+                </select>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label fw-semibold">Note (optional)</label>
+                {{ form.note }}
+            </div>
+
+            <button type="submit" class="btn btn-dark rounded-pill px-4 py-2">
+                Complete Order →
+            </button>
+
+        </form>
+
+    </div>
+</div>
+
+<script>
+const shippingSelect = document.getElementById("shipping_select");
+const paymentSelect = document.getElementById("payment_select");
+
+const shippingInput = document.getElementById("shipping_method_input");
+const paymentInput = document.getElementById("payment_method_input");
+
+const addressWrapper = document.getElementById("address_wrapper");
+
+function updateFields() {
+    shippingInput.value = shippingSelect.value;
+    paymentInput.value = paymentSelect.value;
+
+    // hidden address if pickup
+    if (shippingSelect.value === "store") {
+        addressWrapper.style.display = "none";
+    } else {
+        addressWrapper.style.display = "block";
+    }
+}
+
+shippingSelect.addEventListener("change", updateFields);
+paymentSelect.addEventListener("change", updateFields);
+updateFields();
+</script>
+
+{% endblock %}

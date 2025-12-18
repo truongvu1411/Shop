@@ -138,6 +138,8 @@ EMAIL_HOST = "smtp.gmail.com"
 EMAIL_PORT = 587
 EMAIL_USE_TLS = True
 
+# EMAIL_HOST_USER = "anhkhoa260205@gmail.com"  # Gmail của bạn
+# EMAIL_HOST_PASSWORD = "bqrv psxc ysdw ovqt"  # Mật khẩu ứng dụng Google
 EMAIL_HOST_USER = "vusnake@gmail.com"  # Gmail của bạn
 EMAIL_HOST_PASSWORD = "judd yvmx gprp havz"  # Mật khẩu ứng dụng Google
 DEFAULT_FROM_EMAIL = EMAIL_HOST_USER

@@ -85,7 +85,7 @@ def cart_detail(request):
     products = Product.objects.filter(id__in=product_ids)
 
     cart_items = []
-    total = Decimal('0.00')
+    total = Decimal('0.000')
 
     for product in products:
         pid = str(product.id)
@@ -181,7 +181,7 @@ def checkout(request):
             order.save()
 
             # Tính tổng và tạo OrderItem
-            total = Decimal("0.00")
+            total = Decimal("0.000")
             product_ids = [int(pid) for pid in cart.keys()]
             products = Product.objects.filter(id__in=product_ids)
 
@@ -201,7 +201,7 @@ def checkout(request):
 
             # Phí ship
             if shipping_method == "hanoi_ship":
-                total += Decimal("25000")
+                total += Decimal("25")
 
             order.total = total
             order.save()
